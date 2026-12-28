@@ -12,34 +12,46 @@
 
     <style>
 *{box-sizing:border-box}
-:root{--bg:#0d0705;--panel:#1a0f0a;--blue:#2b2bb8;--blue2:#3b3be0;--red:#d81f26;--yellow:#ffd400;--ink:#fff7e0;--muted:#d8c9a8}
+:root{--bg:#0b1226;--blue:#1450c8;--blue2:#2f7bff;--yellow:#ffd21f;--straw:#f2c14e;--orange:#ff7a1a;--green:#5c8a3a;--red:#e8262d;--ink:#fff8e6;--muted:#e8dcbb;--bronze:#b08a3e}
 html,body{overflow-x:hidden}
-body{margin:0;font-family:Arial Black,Arial,sans-serif;background:radial-gradient(900px 500px at 20% -5%,rgba(43,43,184,.45),transparent 60%),radial-gradient(900px 500px at 85% 0%,rgba(216,31,38,.35),transparent 60%),var(--bg);color:var(--ink)}
-header{padding:38px 16px 26px;text-align:center;border-bottom:6px solid var(--yellow);box-shadow:0 6px 0 #2a1408;background:linear-gradient(180deg,#160b06,#0d0705)}
+body{margin:0;font-family:Arial Black,Arial,sans-serif;color:var(--ink);background:
+ radial-gradient(circle at 85% -10%,transparent 0 180px,rgba(255,210,31,.55) 181px 260px,transparent 261px),
+ radial-gradient(circle at 85% -10%,transparent 0 270px,rgba(255,122,26,.5) 271px 350px,transparent 351px),
+ radial-gradient(circle at 85% -10%,transparent 0 360px,rgba(92,138,58,.45) 361px 430px,transparent 431px),
+ radial-gradient(circle at -10% 30%,transparent 0 150px,rgba(232,38,45,.4) 151px 220px,transparent 221px),
+ radial-gradient(circle at -10% 30%,transparent 0 230px,rgba(255,210,31,.4) 231px 300px,transparent 301px),
+ radial-gradient(circle at 110% 75%,transparent 0 170px,rgba(47,123,255,.45) 171px 250px,transparent 251px),
+ radial-gradient(circle at 110% 75%,transparent 0 260px,rgba(255,122,26,.4) 261px 330px,transparent 331px),
+ linear-gradient(180deg,#0d1b45,#0b1226 40%,#101a12)}
+header{padding:40px 16px 28px;text-align:center;border-bottom:8px solid var(--straw);box-shadow:0 6px 0 #2a1408;background:linear-gradient(180deg,rgba(20,80,200,.55),rgba(11,18,38,.2));position:relative}
 .logo{margin:0;font-size:clamp(44px,11vw,96px);letter-spacing:2px;line-height:1;text-transform:uppercase;font-style:italic;transform:rotate(-2deg)}
-.logo span{display:inline-block;-webkit-text-stroke:3px var(--yellow);paint-order:stroke fill;text-shadow:4px 4px 0 #2a1408,8px 8px 0 rgba(0,0,0,.85),0 0 22px rgba(255,212,0,.35)}
+.logo span{display:inline-block;-webkit-text-stroke:3px var(--yellow);paint-order:stroke fill;text-shadow:4px 4px 0 #2a1408,8px 8px 0 rgba(0,0,0,.85),0 0 22px rgba(255,210,31,.35)}
 .logo .b{color:var(--blue2)} .logo .r{color:var(--red)} .logo .y{color:var(--yellow);-webkit-text-stroke:3px #2a1408}
 .logo .small{font-size:.48em;letter-spacing:6px;vertical-align:middle}
-header p{margin:16px 0 0;font-family:Arial,sans-serif;font-weight:700;font-size:17px;color:var(--yellow);text-shadow:2px 2px 0 #000}
+.slogan{margin:18px 0 0;font-family:Arial,sans-serif;font-weight:900;font-size:clamp(16px,3.5vw,22px);color:#fff;text-shadow:2px 2px 0 #000}
+.slogan .o{color:var(--orange)} .slogan .g{color:#9ed36a} .slogan .y{color:var(--yellow)}
+.ownway{margin:8px 0 0;font-family:Arial,sans-serif;font-weight:700;font-size:15px;color:var(--straw);letter-spacing:2px;text-shadow:2px 2px 0 #000}
 main{max-width:1150px;margin:auto;padding:32px 18px}
-.welcome{background:linear-gradient(135deg,rgba(43,43,184,.55),rgba(216,31,38,.45));border:4px solid var(--yellow);border-radius:20px;padding:24px;margin-bottom:34px;text-align:center;box-shadow:7px 7px 0 #2a1408}
+.welcome{background:linear-gradient(135deg,rgba(20,80,200,.6),rgba(255,122,26,.45));border:4px solid var(--yellow);border-radius:20px;padding:24px;margin-bottom:34px;text-align:center;box-shadow:7px 7px 0 #000}
 .welcome h2{margin:0 0 8px;font-size:28px;color:#fff;text-shadow:3px 3px 0 #000}
-.welcome p{margin:0;font-family:Arial,sans-serif;color:var(--ink);font-size:16px}
+.welcome p{margin:0;font-family:Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.55}
+.palette{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.palette i{width:22px;height:22px;border-radius:50%;border:2px solid #000;display:block}
 .section-title{font-size:30px;margin:0 0 20px;color:var(--yellow);-webkit-text-stroke:1.5px #2a1408;text-shadow:3px 3px 0 var(--red),6px 6px 0 #000;letter-spacing:1px}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
-.game-card{display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#201109,#140a06);border:4px solid var(--blue2);border-radius:20px;padding:14px;box-shadow:7px 7px 0 #000;transition:transform .2s,box-shadow .2s,border-color .2s}
-.game-card:nth-child(even){border-color:var(--red)}
-.game-card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:var(--yellow);box-shadow:0 0 26px rgba(255,212,0,.75),8px 8px 0 #000}
-.game-cover{display:block;border-radius:14px;overflow:hidden;margin-bottom:14px;border:3px solid var(--yellow);box-shadow:4px 4px 0 #000}
+.game-card{display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,rgba(16,24,52,.96),rgba(10,14,28,.96));border:4px solid var(--blue2);border-radius:20px;padding:14px;box-shadow:7px 7px 0 #000;transition:transform .2s,box-shadow .2s,border-color .2s}
+.game-card:nth-child(5n+2){border-color:var(--yellow)} .game-card:nth-child(5n+3){border-color:var(--orange)} .game-card:nth-child(5n+4){border-color:var(--green)} .game-card:nth-child(5n+5){border-color:var(--red)}
+.game-card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:var(--yellow);box-shadow:0 0 26px rgba(255,210,31,.75),8px 8px 0 #000}
+.game-cover{display:block;border-radius:14px;overflow:hidden;margin-bottom:14px;border:3px solid var(--straw);box-shadow:4px 4px 0 #000}
 .game-cover img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;transition:transform .25s ease}
 .game-cover:hover img,.game-cover:focus img{transform:scale(1.05)}
 .game-card h3{margin:6px 0 7px;font-size:22px;color:#fff;text-shadow:2px 2px 0 var(--blue),4px 4px 0 #000;letter-spacing:.5px}
 .game-card p{font-family:Arial,sans-serif;color:var(--muted);line-height:1.5;min-height:68px;margin:0 0 10px}
-.tag{align-self:flex-start;display:inline-block;background:var(--red);color:#fff;border:2px solid var(--yellow);padding:4px 11px;border-radius:20px;font-size:12px;letter-spacing:1px;box-shadow:3px 3px 0 #000}
-.game-card:nth-child(even) .tag{background:var(--blue)}
-.cover-hint{display:block;text-align:center;font-weight:900;margin-top:auto;padding:11px 8px;color:#1a0f0a;background:var(--yellow);border:3px solid #2a1408;border-radius:12px;text-decoration:none;box-shadow:4px 4px 0 #000}
+.tag{align-self:flex-start;display:inline-block;background:var(--blue);color:#fff;border:2px solid var(--yellow);padding:4px 11px;border-radius:20px;font-size:12px;letter-spacing:1px;box-shadow:3px 3px 0 #000}
+.game-card:nth-child(5n+2) .tag{background:#8a6d00} .game-card:nth-child(5n+3) .tag{background:#c25400} .game-card:nth-child(5n+4) .tag{background:var(--green)} .game-card:nth-child(5n+5) .tag{background:var(--red)}
+.cover-hint{display:block;text-align:center;font-weight:900;margin-top:auto;padding:11px 8px;color:#1a0f0a;background:linear-gradient(90deg,var(--yellow),var(--orange));border:3px solid #2a1408;border-radius:12px;text-decoration:none;box-shadow:4px 4px 0 #000}
 .cover-hint:hover{background:#fff;color:var(--red)}
-footer{text-align:center;padding:34px 20px;color:var(--yellow);font-weight:700;border-top:4px solid var(--yellow);background:#160b06}
+footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;border-top:6px solid var(--straw);background:rgba(8,12,28,.9);font-family:Arial,sans-serif;line-height:1.7}
 @media(max-width:600px){main{padding:24px 14px}.games{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}.game-card p{min-height:0}.logo span{-webkit-text-stroke-width:2px}}
 </style>
 </head>
@@ -48,7 +60,8 @@ footer{text-align:center;padding:34px 20px;color:var(--yellow);font-weight:700;b
 
 <header>
     <h1 class="logo" aria-label="Anchak Games"><span class="b">A</span><span class="r">N</span><span class="b">C</span><span class="r">H</span><span class="b">A</span><span class="r">K</span> <span class="y small">GAMES</span></h1>
-    <p>Грай безкоштовно. Прямо у браузері.</p>
+    <p class="slogan">👒 <span class="o">Свій стиль.</span> <span class="g">Свій шлях.</span> <span class="y">Своя історія.</span> 🎸</p>
+    <p class="ownway">🧭 GO YOUR OWN WAY</p>
 </header>
 
 <main>
@@ -56,9 +69,10 @@ footer{text-align:center;padding:34px 20px;color:var(--yellow);font-weight:700;b
     <section class="welcome">
         <h2>Ласкаво просимо! 👋</h2>
         <p>
-            Тут збиратимуться всі мої ігри.
-            Вибирай гру та грай без встановлення.
+            Тут збиратимуться всі мої ігри — аніме, музика, подорожі й свобода.
+            Вибирай гру та грай без встановлення, прямо у браузері.
         </p>
+    <div class="palette" aria-hidden="true"><i style="background:#1450c8"></i><i style="background:#ffd21f"></i><i style="background:#ff7a1a"></i><i style="background:#5c8a3a"></i><i style="background:#e8262d"></i></div>
     </section>
 
     <h2 class="section-title">🎮 Мої ігри</h2>
@@ -257,7 +271,7 @@ footer{text-align:center;padding:34px 20px;color:var(--yellow);font-weight:700;b
 </main>
 
 <footer>
-    © 2026 Anchak Games
+    © 2026 Anchak Games<br>🧭 Неважливо, звідки ти починаєш. Важливо — куди йдеш.<br>Мрії починаються з маленьких кроків…
 </footer>
 
 </body>
