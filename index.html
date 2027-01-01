@@ -52,6 +52,24 @@ main{max-width:1150px;margin:auto;padding:32px 18px}
 .cover-hint{display:block;text-align:center;font-weight:900;margin-top:auto;padding:11px 8px;color:#1a0f0a;background:linear-gradient(90deg,var(--yellow),var(--orange));border:3px solid #2a1408;border-radius:12px;text-decoration:none;box-shadow:4px 4px 0 #000}
 .cover-hint:hover{background:#fff;color:var(--red)}
 footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;border-top:6px solid var(--straw);background:rgba(8,12,28,.9);font-family:Arial,sans-serif;line-height:1.7}
+
+.catalog-tools{margin:0 0 26px}
+.search-box{display:flex;align-items:center;gap:10px;background:rgba(10,14,28,.92);border:4px solid var(--yellow);border-radius:16px;padding:6px 8px 6px 16px;box-shadow:6px 6px 0 #000}
+.search-box .search-icon{font-size:22px;line-height:1}
+.search-box input{flex:1;min-width:0;min-height:48px;border:0;outline:0;background:transparent;color:#fff;font-family:Arial,sans-serif;font-weight:700;font-size:17px}
+.search-box input::placeholder{color:var(--muted);font-weight:400}
+.search-clear{flex:0 0 auto;min-width:44px;min-height:44px;border:3px solid #2a1408;border-radius:12px;background:linear-gradient(90deg,var(--yellow),var(--orange));color:#1a0f0a;font-size:18px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #000}
+.search-clear[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.filter-btn{min-height:48px;padding:10px 18px;border:3px solid var(--blue2);border-radius:999px;background:rgba(10,14,28,.92);color:var(--ink);font-family:inherit;font-size:16px;letter-spacing:.5px;cursor:pointer;box-shadow:4px 4px 0 #000;transition:transform .15s,background .15s,color .15s,border-color .15s}
+.filter-btn:hover{transform:translateY(-2px);border-color:var(--yellow)}
+.filter-btn.active{background:linear-gradient(90deg,var(--yellow),var(--orange));color:#1a0f0a;border-color:#2a1408}
+.filter-btn .count{font-family:Arial,sans-serif;font-weight:900;font-size:14px;opacity:.85}
+.result-count{margin:16px 2px 0;font-family:Arial,sans-serif;font-weight:700;font-size:15px;color:var(--muted);text-shadow:1px 1px 0 #000}
+.no-results{margin:0 0 10px;padding:28px 20px;text-align:center;background:linear-gradient(180deg,rgba(16,24,52,.96),rgba(10,14,28,.96));border:4px dashed var(--orange);border-radius:20px;box-shadow:7px 7px 0 #000;font-family:Arial,sans-serif;font-size:18px;line-height:1.55;color:var(--ink)}
+.no-results[hidden]{display:none}
+.game-card[hidden]{display:none!important}
+@media(max-width:600px){.filter-btn{flex:1 1 auto;padding:10px 12px;font-size:15px}.search-box{padding-left:12px}}
 @media(max-width:600px){main{padding:24px 14px}.games{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}.game-card p{min-height:0}.logo span{-webkit-text-stroke-width:2px}}
 </style>
 </head>
@@ -77,9 +95,27 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
     <h2 class="section-title">🎮 Мої ігри</h2>
 
+    <div class="catalog-tools">
+        <label class="search-box">
+            <span class="search-icon" aria-hidden="true">🔎</span>
+            <input id="game-search" type="search" placeholder="Пошук гри… змійка, спорт, міни" autocomplete="off" aria-label="Пошук гри за назвою">
+            <button class="search-clear" id="search-clear" type="button" aria-label="Очистити пошук" hidden>✕</button>
+        </label>
+        <div class="filters" role="group" aria-label="Розділи ігор">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">🎮 Усі <span class="count">23</span></button>
+            <button class="filter-btn" type="button" data-filter="sport" aria-pressed="false">⚽ Спорт <span class="count">10</span></button>
+            <button class="filter-btn" type="button" data-filter="adventure" aria-pressed="false">🗡️ Пригоди та RPG <span class="count">5</span></button>
+            <button class="filter-btn" type="button" data-filter="arcade" aria-pressed="false">🕹️ Аркади <span class="count">6</span></button>
+            <button class="filter-btn" type="button" data-filter="logic" aria-pressed="false">🧩 Логічні <span class="count">2</span></button>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite">Показано ігор: 23</p>
+    </div>
+
+    <p class="no-results" id="no-results" hidden>😕 Нічого не знайдено.<br>Спробуй іншу назву або обери розділ «Усі».</p>
+
     <div class="games">
 
-        <div class="game-card">
+        <div class="game-card" data-category="arcade" data-search="ухилися! аркада аркади аркада ухиляння перешкоди очки реакція ухиляйся від падаючих перешкод, бережи свої життя та набирай якомога більше очок!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/dodge-game/" aria-label="Грати"><img src="covers/dodge.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -96,7 +132,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="arcade" data-search="змійка аркада аркади аркада змійка змій дані керуй змійкою, збирай цифрові дані, уникай зіткнень та спробуй набрати 100%!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/snake-game/" aria-label="Грати"><img src="covers/snake.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -113,7 +149,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="arcade" data-search="тир аркада аркади аркада стрільба мішень влучність реакція перевір свою реакцію та влучність! влучай у рухому мішень та набирай очки.">
 
             <a class="game-cover" href="https://anchak-0990.github.io/tir-game/" aria-label="Грати"><img src="covers/tir.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -130,7 +166,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="logic" data-search="лабіринт головоломка логічні логічна головоломка лабіринт вихід рівні проходь лабіринти, знаходь вихід та долай рівні один за одним!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/maze-game/" aria-label="Грати"><img src="covers/maze.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -147,7 +183,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="arcade" data-search="клікер клікер аркади клікер клікай пети монстри кейси прокачка клікай, розбивай предмети, прокачуй петів, бийся з монстрами та відкривай кейси!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/clicker-game/" aria-label="Грати"><img src="covers/clicker.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -164,7 +200,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="adventure" data-search="підмінок rpg пригоди пригоди rpg рпг село мешканці переродження живий світ живий світ, де ти вселяєшся в мешканців села, живеш їхніми життями й перероджуєшся після смерті!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/pidminok-game/" aria-label="Грати"><img src="covers/pidminok.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -181,7 +217,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="adventure" data-search="космічний політ космос пригоди пригоди космос планети астероїди кораблі політ ракета лети крізь астероїди, відбивай ворожі кораблі й м'яко сідай на планети та супутники!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/space-flight-game/" aria-label="Грати"><img src="covers/space.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -198,7 +234,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="adventure" data-search="шлях королів rpg пригоди пригоди rpg рпг фентезі монстри королі меч темна фентезі-rpg від першої особи: бийся з монстрами, ухиляйся вчасно й збирай спорядження!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/path-of-kings-game/" aria-label="Грати"><img src="covers/kings.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -215,7 +251,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="adventure" data-search="зомбі-виживання виживання пригоди пригоди виживання зомбі турелі барикади боси стрільба переживи ночі зомбі: стріляй, прокачуйся, став турелі й барикади та бийся з босами!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/zombie-survival-game/" aria-label="Грати"><img src="covers/zombie.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -232,7 +268,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="arcade" data-search="відбий бомби аркада аркади аркада бомби щит місто комбо бомби падають на місто — відбивай їх щитом, тримай комбо й не дай місту впасти!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/bomb-deflect-game/" aria-label="Грати"><img src="covers/bombs.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -249,7 +285,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="adventure" data-search="серце бурі roguelite пригоди пригоди roguelite роглайт маяк шторм боси благословення хранитель маяка проти хвиль штормових тіней: благословення, білди, боси й мета-прогрес!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/storm-heart-game/" aria-label="Грати"><img src="covers/storm.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -267,7 +303,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
         </div>
 
     
-        <div class="game-card">
+        <div class="game-card" data-category="arcade" data-search="шахтар шахта аркади аркада шахта руди алмази лава копай копай глибше за рудами й алмазами, тікай від лави й обвалів, продавай здобич і прокачуй спорядження!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/miner-game/" aria-label="Грати"><img src="covers/miner.jpg?v=4" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -284,7 +320,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="logic" data-search="мінер розмінування логічні логічна міни розмінування металошукач сканер розмінуй 12 полів: металошукач, сканер, робот-розвідник і захисний костюм проти мін!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/deminer-game/" aria-label="Грати"><img src="covers/deminer.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -301,7 +337,7 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="sport" data-search="⚽ футболіст кар'єра спорт спорт футбол м'яч голи команда чемпіонат кар'єра футболіста: тренуйся, забивай голи й веди команду від дворового поля до чемпіонату світу!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/football-game/" aria-label="Грати"><img src="covers/football.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -318,31 +354,135 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
 
         </div>
 
+<div class="game-card" data-category="sport" data-search="🏀 баскетбол спорт баскетбол м'яч кільце триочкові кидок спорт">
 
-
-
-
-
-
-
-
-        <div class="game-card">
-
-            <a class="game-cover" href="https://anchak-0990.github.io/sport-games/" aria-label="Грати"><img src="covers/sport.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
+            <a class="game-cover" href="https://anchak-0990.github.io/basketball-game/" aria-label="Грати"><img src="covers/basketball.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
             <span class="tag">СПОРТ</span>
 
-            <h3>🏅 СПОРТИВНІ ІГРИ</h3>
+            <h3>🏀 БАСКЕТБОЛ</h3>
 
             <p>
-                Усі види спорту в одній грі: вибирай і грай!
+                Кидай м'яч у кільце, роби фінти й триочкові та веди команду від двору до чемпіонату світу!
             </p>
 
-            <a class="cover-hint" href="https://anchak-0990.github.io/sport-games/">▶ Натисни на картинку, щоб грати</a>
+            <a class="cover-hint" href="https://anchak-0990.github.io/basketball-game/">▶ Натисни на картинку, щоб грати</a>
 
         </div>
 
-        <div class="game-card">
+        <div class="game-card" data-category="sport" data-search="🎾 теніс спорт теніс настільний ракетка подача сет спорт">
+
+            <a class="game-cover" href="https://anchak-0990.github.io/tennis-game/" aria-label="Грати"><img src="covers/tennis.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
+
+            <span class="tag">СПОРТ</span>
+
+            <h3>🎾 ТЕНІС</h3>
+
+            <p>
+                Великий і настільний теніс в одній грі: подачі, гейми, сети й кар'єра до великої арени!
+            </p>
+
+            <a class="cover-hint" href="https://anchak-0990.github.io/tennis-game/">▶ Натисни на картинку, щоб грати</a>
+
+        </div>
+
+        <div class="game-card" data-category="sport" data-search="🏒 хокей спорт хокей шайба лід ковзани ворота спорт">
+
+            <a class="game-cover" href="https://anchak-0990.github.io/hockey-game/" aria-label="Грати"><img src="covers/hockey.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
+
+            <span class="tag">СПОРТ</span>
+
+            <h3>🏒 ХОКЕЙ</h3>
+
+            <p>
+                Ковзай по льоду, пасуй, кидай шайбу й забивай голи у трьох періодах!
+            </p>
+
+            <a class="cover-hint" href="https://anchak-0990.github.io/hockey-game/">▶ Натисни на картинку, щоб грати</a>
+
+        </div>
+
+        <div class="game-card" data-category="sport" data-search="🏐 волейбол спорт волейбол м'яч сітка подача блок атака спорт">
+
+            <a class="game-cover" href="https://anchak-0990.github.io/volleyball-game/" aria-label="Грати"><img src="covers/volleyball.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
+
+            <span class="tag">СПОРТ</span>
+
+            <h3>🏐 ВОЛЕЙБОЛ</h3>
+
+            <p>
+                Подача, прийом, пас і атака стрибком: грай 2×2 і вигравай сети!
+            </p>
+
+            <a class="cover-hint" href="https://anchak-0990.github.io/volleyball-game/">▶ Натисни на картинку, щоб грати</a>
+
+        </div>
+
+        <div class="game-card" data-category="sport" data-search="🥊 бокс спорт бокс удар ринг нокдаун раунди спорт">
+
+            <a class="game-cover" href="https://anchak-0990.github.io/boxing-game/" aria-label="Грати"><img src="covers/boxing.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
+
+            <span class="tag">СПОРТ</span>
+
+            <h3>🥊 БОКС</h3>
+
+            <p>
+                Джеб, хук і аперкот, блок та ухилення: вигравай раунди й не падай у нокдаун!
+            </p>
+
+            <a class="cover-hint" href="https://anchak-0990.github.io/boxing-game/">▶ Натисни на картинку, щоб грати</a>
+
+        </div>
+
+        <div class="game-card" data-category="sport" data-search="🏎️ гонки спорт гонки машини авто перегони нітро траса спорт">
+
+            <a class="game-cover" href="https://anchak-0990.github.io/racing-game/" aria-label="Грати"><img src="covers/racing.jpg?v=4" alt="Обкладинка гри" loading="lazy"></a>
+
+            <span class="tag">СПОРТ</span>
+
+            <h3>🏎️ ГОНКИ</h3>
+
+            <p>
+                Газ, повороти із заносом і нітро за чисту їзду: обганяй суперників і фінішуй першим!
+            </p>
+
+            <a class="cover-hint" href="https://anchak-0990.github.io/racing-game/">▶ Натисни на картинку, щоб грати</a>
+
+        </div>
+
+        <div class="game-card" data-category="sport" data-search="🎳 боулінг спорт боулінг кеглі страйк куля спорт">
+
+            <a class="game-cover" href="https://anchak-0990.github.io/bowling-game/" aria-label="Грати"><img src="covers/bowling.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
+
+            <span class="tag">СПОРТ</span>
+
+            <h3>🎳 БОУЛІНГ</h3>
+
+            <p>
+                Приціл, сила й закрутка: збивай кеглі, роби страйки та набирай максимум очок!
+            </p>
+
+            <a class="cover-hint" href="https://anchak-0990.github.io/bowling-game/">▶ Натисни на картинку, щоб грати</a>
+
+        </div>
+
+        <div class="game-card" data-category="sport" data-search="⛳ гольф спорт гольф лунка ключка м'яч пар спорт">
+
+            <a class="game-cover" href="https://anchak-0990.github.io/golf-game/" aria-label="Грати"><img src="covers/golf.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
+
+            <span class="tag">СПОРТ</span>
+
+            <h3>⛳ ГОЛЬФ</h3>
+
+            <p>
+                Кут, сила й точність удару, вітер і перешкоди: заганяй м'яч у лунки за найменше ударів!
+            </p>
+
+            <a class="cover-hint" href="https://anchak-0990.github.io/golf-game/">▶ Натисни на картинку, щоб грати</a>
+
+        </div>
+
+        <div class="game-card" data-category="sport" data-search="🏆 олімпійські ігри спорт спорт спорт олімпійські медалі дисципліни чемпіон біг плавання дисципліни, медалі й п'єдестал: стань чемпіоном!">
 
             <a class="game-cover" href="https://anchak-0990.github.io/olympic-games/" aria-label="Грати"><img src="covers/olympic.jpg?v=3" alt="Обкладинка гри" loading="lazy"></a>
 
@@ -365,5 +505,49 @@ footer{text-align:center;padding:34px 20px;color:var(--straw);font-weight:700;bo
     © 2026 Anchak Games<br>🧭 Неважливо, звідки ти починаєш. Важливо — куди йдеш.<br>Мрії починаються з маленьких кроків…
 </footer>
 
+
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.game-card'));
+  var buttons=[].slice.call(document.querySelectorAll('.filter-btn'));
+  var input=document.getElementById('game-search');
+  var clearBtn=document.getElementById('search-clear');
+  var noResults=document.getElementById('no-results');
+  var resultCount=document.getElementById('result-count');
+  var activeFilter='all';
+  function norm(t){
+    return (t||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim();
+  }
+  cards.forEach(function(card){ card.dataset.searchNorm=norm(card.dataset.search||card.textContent); });
+  function apply(){
+    var words=norm(input.value).split(' ').filter(Boolean);
+    var shown=0;
+    cards.forEach(function(card){
+      var inSection=activeFilter==='all'||card.dataset.category===activeFilter;
+      var inSearch=words.every(function(w){ return card.dataset.searchNorm.indexOf(w)!==-1; });
+      var show=inSection&&inSearch;
+      card.hidden=!show;
+      if(show) shown++;
+    });
+    noResults.hidden=shown!==0;
+    resultCount.textContent='Показано ігор: '+shown;
+    clearBtn.hidden=input.value==='';
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      activeFilter=btn.dataset.filter;
+      buttons.forEach(function(b){
+        var on=b===btn;
+        b.classList.toggle('active',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+      });
+      apply();
+    });
+  });
+  input.addEventListener('input',apply);
+  clearBtn.addEventListener('click',function(){ input.value=''; apply(); input.focus(); });
+  apply();
+})();
+</script>
 </body>
 </html>
